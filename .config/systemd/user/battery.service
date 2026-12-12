@@ -1,0 +1,13 @@
+[Unit]
+Description=Avisos de batería y cargador (sonido + notificación)
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.config/hypr/scripts/battery.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target
