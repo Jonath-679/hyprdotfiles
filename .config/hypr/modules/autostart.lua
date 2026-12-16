@@ -17,5 +17,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("sleep 5.0 && megasync")
     hl.exec_cmd("hypridle")
 
+    --- Sound feedback (primero fija volumen + login; luego watcher)
+    hl.exec_cmd("bash -c '\"$HOME/.config/hypr/scripts/startup-sound.sh\"; exec \"$HOME/.config/hypr/scripts/volume-sound.sh\"'")
+
 end)
 
