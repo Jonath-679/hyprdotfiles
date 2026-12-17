@@ -14,6 +14,7 @@ button-bg-opacity = 0
 button-label-size = 1.0499999523162842
 button-label-weight = "bold"
 button-label-padding = 0.8500000238418579
+button-group-rounding = "md"
 
 [[bar.layout]]
 monitor = "*"
@@ -30,6 +31,7 @@ center = [
     { name = "INFO", modules = [
     "notifications",
     "clock",
+    "custom-stopwatch",
 ] },
 ]
 
@@ -59,7 +61,7 @@ surface = "#181825"
 elevated = "#1e1e2e"
 fg = "#cdd6f4"
 fg-muted = "#bac2de"
-primary = "#b4befe"
+primary = "#a9b1d6"
 red = "#f38ba8"
 yellow = "#f9e2af"
 green = "#a6e3a1"
@@ -83,10 +85,12 @@ scroll-up = "brightnessctl set 5%+"
 scroll-down = "brightnessctl set 5%-"
 
 [modules.cava]
-bars = 28
+bars = 26
+noise-reduction = 0.37037037037037035
 direction = "mirror"
 button-bg-color = "transparent"
 left-click = "dropdown:media"
+right-click = "pavucontrol"
 
 [modules.clock]
 format = "%A %d %B / %I:%M %p"
@@ -101,7 +105,7 @@ dropdown-lock-command = "hyprlock"
 min-workspace-count = 10
 monitor-specific = false
 show-special = false
-workspace-padding = 0.699999988079071
+workspace-padding = 0.6000000238418579
 
 [modules.idle-inhibit]
 startup-duration = 0

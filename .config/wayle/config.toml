@@ -1,1 +1,63 @@
-# Wayle configuration file
+# Wayle configuration file (stopwatch widget)
+
+[[modules.custom]]
+id = "stopwatch"
+mode = "poll"
+interval-ms = 1000
+icon-show = false
+format = "|    {{ time }}"
+class-format = "stopwatch"
+
+command = '''
+state=/tmp/wayle-stopwatch.state
+now=$(date +%s)
+if [ -f "$state" ]; then
+  read status start acc < "$state"
+else
+  status=stopped; start=0; acc=0
+fi
+if [ "$status" = "running" ]; then
+  elapsed=$((acc + now - start))
+else
+  elapsed=$acc
+fi
+printf '{"time":"%02d:%02d:%02d","alt":"%s"}\n' $((elapsed/3600)) $(((elapsed%3600)/60)) $((elapsed%60)) "$status"
+'''
+
+# Start/stop
+left-click = '''
+state=/tmp/wayle-stopwatch.state
+now=$(date +%s)
+if [ -f "$state" ]; then
+  read status start acc < "$state"
+else
+  status=stopped; start=0; acc=0
+fi
+if [ "$status" = "running" ]; then
+  acc=$((acc + now - start))
+  echo "stopped 0 $acc" > "$state"
+else
+  echo "running $now $acc" > "$state"
+fi
+'''
+
+# Reload 
+right-click = 'echo "stopped 0 0" > /tmp/wayle-stopwatch.state'
+
+# Update after click
+on-action = '''
+state=/tmp/wayle-stopwatch.state
+now=$(date +%s)
+if [ -f "$state" ]; then
+  read status start acc < "$state"
+else
+  status=stopped; start=0; acc=0
+fi
+if [ "$status" = "running" ]; then
+  elapsed=$((acc + now - start))
+else
+  elapsed=$acc
+fi
+printf '{"time":"%02d:%02d:%02d","alt":"%s"}\n' $((elapsed/3600)) $(((elapsed%3600)/60)) $((elapsed%60)) "$status"
+'''
+

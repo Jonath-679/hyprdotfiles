@@ -1,2 +1,10 @@
 // Custom Wayle styles. Anything here overrides the built-in styling.
 // Use @import "name" to bring in _name.scss from this folder.
+
+.stopwatch menubutton.bar-button label,
+.stopwatch label {
+  font-size: 13px;
+  font-family: "Noto Sans";
+  font-feature-settings: "tnum" 1;
+}
+
