@@ -1,34 +1,76 @@
 --- ~/.config/hypr/modules/rules.lua
 
---- General window-rules
-local common_apps = {
-    "^(org.pulseaudio.pavucontrol)$", "^(xdg-desktop-portal-gtk)$", "^(nwg-look)$",
-    "^(qt6ct)$", "^(xarchiver)$", "^(mpv)$", "^(DesktopEditors)$",
-    "^(blueman-manager)$", "^(org.localsend.localsend_app)$"
+local window_sizes = {
+    default = "1280 720",
+    compact = "432 768",
 }
-for _, app in ipairs(common_apps) do
-    hl.window_rule({name=app .. "-rule", match={class=app}, float=true, center=true, size="1280 720"})
+
+local function float_app(opts)
+    local match = {class=opts.class}
+    if opts.title then
+        match.title = opts.title
+    end
+    hl.window_rule({
+        name = opts.name or (opts.class .. "-rule"),
+        match = match,
+        float = true,
+        center = true,
+        size = opts.size or window_sizes.default,
+    })
 end
 
---- Specific window-rules
-hl.window_rule({name="waypaper-rule", match={class="^(waypaper)$"}, float=true, center=true, size="432 768"})
-hl.window_rule({name="calc-rule", match={class="^(org.gnome.Calculator)$"}, float=true, center=true, size="432 768"})
-hl.window_rule({match={class="^Thunar$", title="negative:.*Progress.*"}, float=true, center=true})
-hl.window_rule({name="gd-fs", match={title="^(Geometry Dash)$"}, fullscreen=true})
-hl.window_rule({match = { title = "nvim" }, opacity = 0.9 })
-hl.window_rule({match={class="^(org.gnome.Loupe)$"}, float=true, center=true, size="1280 720", opacity="1.0 override"})
-hl.window_rule({match={class="^(org.gnome.Papers)$"}, float=true, center=true, size="1280 720", opacity="1.0 override"})
+--- Floating apps
+local floating_apps = {
+    {class="^(xdg-desktop-portal-gtk)$", size=window_sizes.default},
+    {class="^(nwg-look)$", size=window_sizes.default},
+    {class="^(qt6ct)$", size=window_sizes.default},
+    {class="^(xarchiver)$", size=window_sizes.default},
+    {class="^(mpv)$", size=window_sizes.default},
+    {class="^(DesktopEditors)$", size=window_sizes.default},
+    {class="^(blueman-manager)$", size=window_sizes.default},
+    {class="^(org.localsend.localsend_app)$", size=window_sizes.default},
+    {class="^(org.gnome.Loupe)$", size=window_sizes.default},
+    {class="^(org.gnome.Papers)$", size=window_sizes.default},
+    {class="^(org.pulseaudio.pavucontrol)$", size=window_sizes.default},
+    {class="^(waypaper)$", size=window_sizes.compact, name="waypaper-rule"},
+    {class="^(org.gnome.Calculator)$", size=window_sizes.compact, name="calc-rule"},
+}
 
---- Ignore maximize requests from all apps. You'll probably like this.
-local suppressMaximizeRule = hl.window_rule({
-    name  = "suppress-maximize-events",
+for _, app in ipairs(floating_apps) do
+    float_app(app)
+end
+
+--- Float Thunar secondary windows/dialogs, keep main file manager window tiled
+hl.window_rule({
+    name = "thunar-secondary-float",
+    match = {class="^[Tt]hunar$", title="negative:^.* - [Tt]hunar$"},
+    float = true,
+    center = true,
+})
+
+--- App-specific rules
+hl.window_rule({name="geometry-dash-fullscreen", match={title="^(Geometry Dash)$"}, fullscreen=true})
+hl.window_rule({name="nvim-opacity", match={title="nvim"}, opacity=0.9})
+hl.window_rule({name="pocket-terminal", match={class="^(pocket-terminal)$"}, float=true, center=true, size="1280 720", workspace="special:magic silent"})
+
+--- Opacity (floating windows are fully opaque by default; keep terminal transparency)
+hl.window_rule({name="float-opaque", match={float=true}, opacity="1.0 override"})
+hl.window_rule({name="float-terminal-opacity", match={float=true, class="^(kitty|pocket-terminal)$"}, opacity="0.85 override"})
+
+--- Layer rules
+hl.layer_rule({name="no-anim-selection", match={namespace="selection"}, no_anim=true}) -- hyprshot
+hl.layer_rule({name="rofi-dim-around", match={namespace="^(rofi)$"}, dim_around=true})
+
+--- Prevent applications from forcing their windows to maximize (by sending a request to Hyprland)
+hl.window_rule({
+    name = "suppress-maximize-events",
     match = {class=".*"},
     suppress_event = "maximize",
 })
 
 --- Fix some dragging issues with XWayland
 hl.window_rule({
-    name  = "fix-xwayland-drags",
+    name = "fix-xwayland-drags",
     match = {
         class = "^$",
         title = "^$",
@@ -39,18 +81,4 @@ hl.window_rule({
     },
     no_focus = true,
 })
-
---- Pocket Terminal
-hl.window_rule({
-    name = "pocket-terminal",
-    match = {class="^(pocket-terminal)$"},
-    float = true,
-    workspace = "special:magic silent",
-    size = "1280 720",
-    center = true
-})
-
---- Layer rules
-hl.layer_rule({name="no-anim-selection", match={namespace="selection"}, no_anim=true}) -- hyprshot
-hl.layer_rule({match={namespace="^(rofi)$"}, dim_around=true})
 
