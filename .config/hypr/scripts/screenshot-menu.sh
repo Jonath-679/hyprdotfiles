@@ -2,7 +2,6 @@
 
 output_DIR="$HOME/Screenshots"
 mkdir -p "$output_DIR"
-
 opciones="🖥️ Pantalla-completa\n🪟 Ventana-activa\n✂️ Zona-seleccionada"
 
 seleccion=$(echo -e "$opciones" | rofi -dmenu \
@@ -69,15 +68,20 @@ seleccion=$(echo -e "$opciones" | rofi -dmenu \
 		}
     ')
 
+HYPRSHOT_BIN="hyprshot"
+if [ -x "$HOME/.config/hypr/scripts/hyprshot" ]; then
+    HYPRSHOT_BIN="$HOME/.config/hypr/scripts/hyprshot"
+fi
+
 case "$seleccion" in
 	 *"Pantalla-completa"*)
-        hyprshot -m output -o "$output_DIR"
+        "$HYPRSHOT_BIN" -m output -o "$output_DIR"
         ;;
 	*"Ventana-activa"*)
-        hyprshot -m window -o "$output_DIR"
+        "$HYPRSHOT_BIN" -m window -o "$output_DIR"
         ;;
 	*"Zona-seleccionada"*)
-        hyprshot -m region -o "$output_DIR"
+        "$HYPRSHOT_BIN" -m region -o "$output_DIR"
         ;;
 esac
 
