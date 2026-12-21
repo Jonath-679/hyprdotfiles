@@ -1,20 +1,17 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
-sleep 2.5
-# awww clear 000000
-
+sleep 3.0
 WALLPAPER=$(grep '^wallpaper =' ~/.config/waypaper/config.ini | cut -d '=' -f 2 | xargs)
 WALLPAPER="${WALLPAPER/#\~/$HOME}"
 
-echo "Ruta detectada en Waypaper: '$WALLPAPER'"
-
 if [ -f "$WALLPAPER" ]; then
-    echo "¡Archivo encontrado! Aplicando animación..."
+    echo "Wallpaper found: applying animation..."
     awww img "$WALLPAPER" \
         --transition-type center \
         --transition-fps 60 \
         --transition-duration 2.0 \
         --transition-step 60
 else
-    echo "Error: Bash sigue sin encontrar la imagen en esa ruta exacta."
+    echo "Error: bash could not find wallpaper..."
 fi
+

@@ -5,9 +5,10 @@ PartOf=graphical-session.target
 
 [Service]
 Type=simple
-ExecStart=%h/.config/hypr/scripts/battery.sh
+ExecStart=%h/.config/hypr/scripts/battery-sound.sh
 Restart=always
 RestartSec=10
 
 [Install]
 WantedBy=default.target
+

@@ -26,3 +26,4 @@ for _ in $(seq 1 10); do
 done
 
 wait "$sound_pid" 2>/dev/null || true
+

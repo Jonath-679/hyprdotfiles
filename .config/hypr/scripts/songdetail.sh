@@ -1,5 +1,10 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
-song_info=$(playerctl metadata --format '{{title}}      {{artist}}')
+song_info=$(playerctl metadata --format '{{title}}      {{artist}}' 2>/dev/null)
 
-echo "$song_info" 
+if [ -n "$song_info" ]; then
+    echo "$song_info"
+else
+    echo "No hay ninguna pista de audio en reproducción"
+fi 
+

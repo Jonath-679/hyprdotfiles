@@ -165,7 +165,7 @@ function begin_grab() {
             else
                 local geometry=`grab_window`
             fi
-	    geometry=`trim "${geometry}"`
+        geometry=`trim "${geometry}"`
             ;;
     esac
     save_geometry "${geometry}"
@@ -307,3 +307,4 @@ args $0 "$@"
 SAVE_FULLPATH="$SAVEDIR/$FILENAME"
 [ $CLIPBOARD -eq 0 ] && Print "Saving in: %s\n" "$SAVE_FULLPATH"
 begin_grab $OPTION & checkRunning
+

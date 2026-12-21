@@ -4,8 +4,8 @@
 # muestra notificaciones con notify-send y reproduce sonidos desde ~/.sounds/.
 #
 # Uso:
-#   battery.sh          -> vigila batería y cargador en bucle
-#   battery.sh --test   -> lanza todos los avisos de prueba
+#   battery-sound.sh          -> vigila batería y cargador en bucle
+#   battery-sound.sh --test   -> lanza todos los avisos de prueba
 
 set -u
 
@@ -209,3 +209,4 @@ while :; do
     sleep "$POLL"
   fi
 done
+

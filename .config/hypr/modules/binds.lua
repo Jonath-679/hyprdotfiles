@@ -1,5 +1,6 @@
 --- ~/.config/hypr/modules/binds.lua
 
+--- Variables
 local mainMod = "SUPER"
 local terminal = "kitty"
 
@@ -11,30 +12,25 @@ hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("hyprctl dispatch \"hl.dsp.window
 hl.bind(mainMod .. " + Space", hl.dsp.window.float({action="toggle"}))
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.window.fullscreen({mode="fullscreen"}))
 hl.bind(mainMod .. " + M", hl.dsp.window.fullscreen({mode="maximized"}))
---hl.bind(mainMod .. " + TAB", hl.dsp.window.cycle_next())
 hl.bind(mainMod .. " + SUPER_L", hl.dsp.exec_cmd("pkill rofi || $HOME/.config/rofi/launcher.sh"), {release=true})
 
---- Groups
-hl.bind(mainMod .. " + G", hl.dsp.group.toggle())
-hl.bind(mainMod .. " + tab", hl.dsp.group.next())
-
 --- Focus window
-hl.bind(mainMod .. " + H", hl.dsp.exec_cmd("~/.config/hypr/scripts/focus_wrap.sh l"))
+hl.bind(mainMod .. " + H", hl.dsp.exec_cmd("~/.config/hypr/scripts/focus-wrap.sh l"))
 hl.bind(mainMod .. " + J", hl.dsp.focus({direction="d"}))
 hl.bind(mainMod .. " + K", hl.dsp.focus({direction="u"}))
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("~/.config/hypr/scripts/focus_wrap.sh r"))
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("~/.config/hypr/scripts/focus-wrap.sh r"))
 
 --- Move window
-hl.bind(mainMod .. " + SHIFT + H", hl.dsp.exec_cmd("~/.config/hypr/scripts/move_wrap.sh l"))
+hl.bind(mainMod .. " + SHIFT + H", hl.dsp.exec_cmd("~/.config/hypr/scripts/move-wrap.sh l"))
 hl.bind(mainMod .. " + SHIFT + J", hl.dsp.window.move({direction="d"}))
 hl.bind(mainMod .. " + SHIFT + K", hl.dsp.window.move({direction="u"}))
-hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("~/.config/hypr/scripts/move_wrap.sh r"))
+hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("~/.config/hypr/scripts/move-wrap.sh r"))
 
 --- Move window to monitor
 hl.bind(mainMod .. " + CTRL + H", hl.dsp.window.move({monitor="l"}))
 hl.bind(mainMod .. " + CTRL + L", hl.dsp.window.move({monitor="r"}))
 
---- Change to workspace [1-10] 
+--- Change to workspace [1-10]
 for i = 1, 10 do
     local key = i % 10
     hl.bind(mainMod .. " + " .. key, hl.dsp.focus({workspace=i}))
@@ -45,14 +41,14 @@ end
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({workspace="e+1"}))
 hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({workspace="e-1"}))
 hl.bind(mainMod .. " + SHIFT + mouse_down", hl.dsp.window.move({workspace="r+1"}))
-hl.bind(mainMod .. " + SHIFT + mouse_up", hl.dsp.window.move({workspace = "r-1"}))
+hl.bind(mainMod .. " + SHIFT + mouse_up", hl.dsp.window.move({workspace="r-1"}))
 
 --- Special workspace
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
 local toggle_magic_cmd = [[
     current_workspace=$(hyprctl activewindow -j | jq -r '.workspace.name')
     if [ "$current_workspace" = "special:magic" ]; then
-        hyprctl dispatch "hl.dsp.window.move({workspace=\"+0\"})" 
+        hyprctl dispatch "hl.dsp.window.move({workspace=\"+0\"})"
     else
         hyprctl dispatch "hl.dsp.window.move({workspace=\"special:magic\"})"
     fi
@@ -80,7 +76,7 @@ hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), {locked=true}
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"), {locked=true})
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set 5%+"), {locked=true, repeating=true})
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"), {locked=true, repeating=true})
-hl.bind("XF86PowerOff", hl.dsp.exec_cmd("wlogout -b 5 -T 350 -B 350"), { locked = true })
+hl.bind("XF86PowerOff", hl.dsp.exec_cmd("wlogout -b 5 -T 350 -B 350"), {locked=true})
 
 --- Hyprshot (with rofi selector)
 hl.bind("Print", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/screenshot-menu.sh"))

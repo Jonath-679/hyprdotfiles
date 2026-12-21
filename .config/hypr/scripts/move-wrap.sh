@@ -17,7 +17,7 @@ if [[ "$OLD_POS" == "$NEW_POS" ]] && [[ "$OLD_WS" == "$NEW_WS" ]]; then
     if [[ "$DIR" == "l" ]]; then
         hyprctl dispatch "hl.dsp.window.move({workspace=-1})"
     elif [[ "$DIR" == "r" ]]; then
-		hyprctl dispatch "hl.dsp.window.move({workspace=\"+1\"})"
+        hyprctl dispatch "hl.dsp.window.move({workspace=\"+1\"})"
     fi
 fi
 

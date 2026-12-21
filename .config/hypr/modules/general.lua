@@ -41,7 +41,7 @@ hl.config({
             enabled = false,
             range = 2,
             color = "rgba(a9b1d6FF)",
-            color_inactive =  "rgba(a9b1d680)"
+            color_inactive = "rgba(a9b1d680)"
         },
     },
 
@@ -65,11 +65,6 @@ hl.config({
         },
     },
 
-    --- Group
-    group = {
-        groupbar = { enabled = false },
-    },
-
     --- Misc
     misc = {
         disable_hyprland_logo = true,
@@ -80,10 +75,11 @@ hl.config({
     },
 
     --- Layouts
-    dwindle = { preserve_split = true },
-    master = { new_status = "master" },
-    xwayland = { force_zero_scaling = true },
+    dwindle = {preserve_split=true},
+    master = {new_status="master"},
+    xwayland = {force_zero_scaling=true},
 
     --- Extra
-    binds = { window_direction_monitor_fallback = false },
+    binds = {window_direction_monitor_fallback=false},
 })
+
