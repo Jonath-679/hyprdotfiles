@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 
-sleep 3.0
+if [ "$1" != "--no-delay" ]; then
+    sleep 3.0
+fi
+
 WALLPAPER=$(grep '^wallpaper =' ~/.config/waypaper/config.ini | cut -d '=' -f 2 | xargs)
 WALLPAPER="${WALLPAPER/#\~/$HOME}"
 
