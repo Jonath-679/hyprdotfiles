@@ -19,7 +19,10 @@ if currentMode == "Modo-extendido" then
 
 elseif currentMode == "Modo-espejo" then
     hl.monitor({output=monitorLaptop, mode="1920x1080@60", position="0x0", scale=1.0})
-    hl.monitor({output=monitorExterno, mode="preferred", position="auto", scale=1.0, mirror=monitorLaptop})
+    hl.monitor({output=monitorAcer, mode="1920x1080@75", position="auto", scale=1.0, mirror=monitorLaptop})
+    hl.monitor({output="", mode="preferred", position="auto", scale=1.0, mirror=monitorLaptop}) --generic
+    -- Avoid duplicate/frozen hardware cursor in mirror mode on amdgpu
+    hl.config({cursor = {no_hardware_cursors = 1}})
     -- In mirror mode, monitorExterno has no independent space. ALL go to monitorLaptop
     for i = 1, 10 do hl.workspace_rule({workspace=tostring(i), monitor=monitorLaptop}) end
 
