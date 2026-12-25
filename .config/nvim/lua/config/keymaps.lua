@@ -44,24 +44,36 @@ vim.keymap.set("v", ">", ">gv", { desc = "Indent right and keep selection" })
 vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
 vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
 
--- Search library PlatformIO (<leader>ps)
-local wk = require("which-key")
-local icon = { icon = ' ', color = 'orange' }
-wk.add({
-    "<leader>ps",
-    function()
-        vim.ui.input({ prompt = " Search library " }, function(input)
-            if input and input ~= "" then
-                vim.cmd("Piolib " .. input)
-                vim.fn.jobstart({ "pio", "run", "-t", "compiledb" }, {
-                    detach = true,
-                })
+-- Open external kitty terminal (separate window) in current file directory
+local function open_external_terminal()
+    local current_dir = vim.fn.expand("%:p:h")
+    if current_dir == "" or vim.fn.isdirectory(current_dir) == 0 then
+        current_dir = vim.fn.getcwd()
+    end
+
+    local kitty = vim.fn.exepath("kitty")
+    if kitty == "" then
+        local uv = vim.uv or vim.loop
+        for _, cmd in ipairs({ "/usr/bin/kitty", "/usr/local/bin/kitty", "/bin/kitty" }) do
+            if (uv and uv.fs_stat(cmd)) or vim.fn.executable(cmd) == 1 then
+                kitty = cmd
+                break
             end
-        end)
-    end,
-    desc = "[S]earch library",
-    icon = icon,
-})
+        end
+    end
+
+    if kitty == "" then
+        vim.notify("kitty no está instalado", vim.log.levels.ERROR)
+        return
+    end
+
+    local ok, err = pcall(vim.fn.jobstart, { kitty, "--detach", "--directory", current_dir }, { detach = true })
+    if not ok then
+        vim.notify("No se pudo abrir kitty: " .. tostring(err), vim.log.levels.ERROR)
+    end
+end
+
+vim.keymap.set("n", "<leader>t", open_external_terminal, { desc = "Open kitty terminal" })
 
 -- C/C++: Compile & run (<leader>cr)
 vim.keymap.set("n", "<leader>cr", function()
