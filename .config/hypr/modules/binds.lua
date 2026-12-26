@@ -76,7 +76,7 @@ hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), {locked=true}
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"), {locked=true})
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set 5%+"), {locked=true, repeating=true})
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"), {locked=true, repeating=true})
-hl.bind("XF86PowerOff", hl.dsp.exec_cmd("wlogout -b 5 -T 350 -B 350"), {locked=true})
+hl.bind("XF86PowerOff", hl.dsp.exec_cmd("pgrep -x wlogout >/dev/null || wlogout -b 5 -T 350 -B 350"), {locked=true})
 
 --- Hyprshot (with rofi selector)
 hl.bind("Print", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/screenshot-menu.sh"))
