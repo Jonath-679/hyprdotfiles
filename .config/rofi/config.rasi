@@ -50,7 +50,7 @@ entry {
 
 listview {
     margin: 17px 0px 0px 0px;
-    columns: 1;
+    columns: 2;
     lines: 4;
     spacing: 10px;
     require-input: false;
