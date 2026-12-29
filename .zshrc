@@ -126,7 +126,7 @@ fi
 export EDITOR='nvim'
 export RANGER_LOAD_DEFAULT_RC=FALSE
 
-# FUNCIONES PERSONALES
+# --- C/C++ Compile+Run (executable is saved in .RUN folder) ---
 cpprun() {
 
         # VALIDACIONES
@@ -156,3 +156,33 @@ crun() {
         filename="$1"
         basename="${filename%.c}"
 }
+
+# --- WAYLE CAVA (start/stop audio capture, *widget always visible) ---
+wayle() {
+    if [[ "$1" == cava && "$2" == stop ]]; then
+        command wayle config set modules.cava.high-cutoff 1 >/dev/null || return 1
+        print -r -- "cava stopped (high-cutoff = $(command wayle config get modules.cava.high-cutoff))"
+    elif [[ "$1" == cava && "$2" == start ]]; then
+        command wayle config reset modules.cava.high-cutoff
+    elif [[ "$1" == cava && ( "$2" == framerate || "$2" == fps ) ]]; then
+        wayle-cava-framerate "${@:3}"
+    else
+        command wayle "$@"
+    fi
+}
+
+# --- WAYLE CAVA (set visualizer framerate, integer 0..100) ---
+wayle-cava-framerate() {
+    if (( $# != 1 )) || [[ ! "$1" =~ ^[0-9]+$ ]] || (( ${#1} > 3 )); then
+        print -u2 "Usage: wayle cava framerate <integer 0..100>"
+        return 1
+    fi
+    local fps=$((10#$1))
+    if (( fps < 0 || fps > 100 )); then
+        print -u2 "framerate out of range: $fps (allowed 0..100)"
+        return 1
+    fi
+    command wayle config set modules.cava.framerate "$fps" >/dev/null || return 1
+    print -r -- "framerate set to $(command wayle config get modules.cava.framerate)"
+}
+
