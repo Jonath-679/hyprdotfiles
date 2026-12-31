@@ -15,7 +15,7 @@ hl.config({
     plugin = {
         hymission = {
             -- Layout: common geometry and sizing
-            outer_padding_top = 32, --92
+            outer_padding_top = 32,
             outer_padding_right = 32,
             outer_padding_bottom = 32,
             outer_padding_left = 32,
@@ -30,13 +30,12 @@ hl.config({
             one_workspace_per_row = 1, --0
 
             -- Layout: engine selection and per-engine settings
-            layout_engine = "grid",
+            layout_engine = "natural",
             layout_engine_forceall = "",
             layout_engine_all = "",
             layout_engine_onlycurrentworkspace = "",
             layout_scale_weight = 1.0,
             layout_space_weight = 0.10,
-            natural_scale_flex = 0.00, --0.22
 
             -- Behavior: workspace scope and transitions
             multi_workspace_sort_recent_first = 0, --1
@@ -60,16 +59,10 @@ hl.config({
             hover_relayout_curve = "ease_out_cubic",
 
             -- Behavior: toggle switch and gestures
-            toggle_switch_mode = 1, --0
-            switch_toggle_auto_next = 0, --1
+            toggle_switch_mode = 0,
+            switch_toggle_auto_next = 1,
             switch_release_key = "Super_L",
             gesture_invert_vertical = 0,
-
-            -- Niri mode
-            niri_mode = 0,
-            niri_scroll_pixels_per_delta = 1.0,
-            niri_workspace_scale = 1.0,
-            niri_scrolling_preview_gap = 0,
 
             -- Workspace strip and bar
             workspace_strip_anchor = "left",
@@ -89,7 +82,8 @@ hl.config({
             hide_bar_animation_alpha_end = 0,
 
             -- Label picking and window controls
-            pick_labels_enabled = 1, --0
+            vim_keys = 1,
+            pick_labels_enabled = 1,
             pick_labels_show = 1,
             pick_labels_mode = "sequential",
             pick_labels_direct_activate = 0,
@@ -100,10 +94,11 @@ hl.config({
 
             -- Appearance and color customization
             backdrop_blur = 0,
-            backdrop_color = "rgba(000000AB)", --rgba(00000000)
+            backdrop_color = "rgba(000000AB)",
+            focus_hover_color = "rgba(f2f7ff8c)",
             focus_selected_color = "rgba(3dc7fff2)",
             focus_hover_thickness = 2,
-            focus_selected_thickness = 4,
+            focus_selected_thickness = 3,
             workspace_strip_inactive_tint_color = "rgba(00000000)",
 
             -- Debug
