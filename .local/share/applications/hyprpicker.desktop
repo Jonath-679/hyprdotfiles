@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Hyprpicker
+Comment=Color-picker + notification
+Exec=sh -c "$HOME/.local/bin/hyprpicker.sh"
+Icon=hyprpicker
+Terminal=false
+Type=Application
+Categories=Utility;Graphics;
+StartupNotify=false
